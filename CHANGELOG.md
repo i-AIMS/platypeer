@@ -4,6 +4,16 @@ All notable changes to PlatyPeer in this repository.
 
 ## Unreleased
 
+### iAIMS checklist replaced with Section-Main Question-Description version (17 items)
+- `assets/checklists/iaims.json` now exactly matches `/home/mehdi/Section-Main Question-Description.md`:
+  Title (I1), Abstract (I2), Introduction (I3), Methods (I4–I14), Results (I15–I16), Discussion (I17).
+- Section / Main Question / Description are verbatim from the source file; `no` / `unclear`
+  report sentences added, severity preserved where items map to the previous list
+  (I8, I15, I16 minor, rest major, reviewer-overridable).
+- Paper sections extended to `Title, Abstract, Introduction, Methods, Results, Discussion, Figures, Tables`
+  in `review.html` (`SECTIONS`), with migration of stored reviews using the previous
+  6-item default; checklist fallback updated to I1–I2.
+
 ### Mapped No/Unclear report sentences for every checklist item (`43a14cb`)
 - Every checklist item (67 across 8 lists) now carries pre-written `no` / `unclear`
   report sentences, e.g. No → "The authors did not use an external test

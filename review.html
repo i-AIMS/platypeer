@@ -788,9 +788,10 @@ const STEPS=[
  {n:4,k:"04",label:"Report",desc:"View your entire report as it will appear as PDF. Make final adaptations, or choose for AI polishing in step 5."},
  {n:5,k:"05",label:"AI polishing",optional:true,desc:"If you would like to have your text refined with the help of AI, generate a prompt to copy into your favourite chat app."}
 ];
-const SECTIONS=["Introduction","Methods","Results","Discussion","Figures","Tables"];
+const SECTIONS=["Title","Abstract","Introduction","Methods","Results","Discussion","Figures","Tables"];
 const LEGACY_SECTIONS=["Introduction","Methods","Results","Discussion","General"];
 const LEGACY_SECTIONS2=["Introduction","Methods","Results","Discussion"];
+const LEGACY_SECTIONS3=["Introduction","Methods","Results","Discussion","Figures","Tables"];
 const PRE_TAGS=[
  {name:"typo",sev:"minor"},{name:"grammar / language",sev:"minor"},{name:"formatting",sev:"minor"},
  {name:"reference style",sev:"minor"},{name:"figure / table clarity",sev:"minor"},
@@ -799,8 +800,8 @@ const PRE_TAGS=[
  {name:"novelty / originality",sev:"major"},{name:"ethics",sev:"major"}
 ];
 const CK_FALLBACK=[
- {id:"iaims-I3",code:"I3",q:"Did the authors report whether their code, model and data are open source, with a permanent link?",hint:"Typically at the end of the paper, e.g. a 'Code availability' section.",sev:"major",sec:"Methods",src:"iAIMS checklist",no:"The authors did not report whether their code, model and data are openly available, and no permanent link was provided.",unclear:"The openness of code, model and data, and the permanence of the provided links, were not clearly described."},
- {id:"iaims-I6",code:"I6",q:"Are all hyperparameters for model training specified to allow reproducibility?",hint:"Check common ones: learning rate, train/val split ratio, early stop criterion.",sev:"major",sec:"Methods",src:"iAIMS checklist",no:"Key hyperparameters for model training were not specified, so the work cannot be reproduced from the description given.",unclear:"The reporting of hyperparameters was incomplete, leaving it unclear whether training could be reproduced."}
+ {id:"title-ai-mentioned",code:"I1",q:"Is AI mentioned in the title?",hint:"Check whether the title states that AI, machine learning or deep learning was used, so readers and database searches can identify the study as AI-based.",sev:"major",sec:"Title",src:"iAIMS checklist",no:"The title does not state that AI, machine learning or deep learning was used.",unclear:"It was unclear from the title whether AI, machine learning or deep learning was used."},
+ {id:"abstract-ml-method",code:"I2",q:"Is the AI/ML method specified in the abstract?",hint:"The abstract should name the type of model or approach (e.g., random forest, CNN), not just “AI”.",sev:"major",sec:"Abstract",src:"iAIMS checklist",no:"The abstract does not name the type of AI/ML model or approach used, referring only to generic “AI”.",unclear:"It was unclear from the abstract which specific AI/ML model or approach was used."}
 ];
 let CK_REG=[{id:"iaims",name:"iAIMS Checklist",file:"iaims.json",recommended:true,use:"General healthcare-AI review (recommended starting point)",url:"https://www.equator-network.org/reporting-guidelines-study-design/artificial-intelligence-machine-learning-studies/"}];
 let CK_ITEMS={iaims:CK_FALLBACK.slice()};
@@ -961,8 +962,8 @@ if((S.ai&&S.ai.ans&&Object.keys(S.ai.ans).length)&&!S._legacyArchived){
 if(S.step>5)S.step=5;
 if(S.step===4&&false){}
 if(!Array.isArray(S.sections)||!S.sections.length)S.sections=SECTIONS.slice();
-/* migrate legacy defaults → new defaults (adds Figures + Tables) */
-if(Array.isArray(S.sections)&&(S.sections.join("|")===LEGACY_SECTIONS.join("|")||S.sections.join("|")===LEGACY_SECTIONS2.join("|")))S.sections=SECTIONS.slice();
+/* migrate legacy defaults → new defaults (adds Title + Abstract) */
+if(Array.isArray(S.sections)&&(S.sections.join("|")===LEGACY_SECTIONS.join("|")||S.sections.join("|")===LEGACY_SECTIONS2.join("|")||S.sections.join("|")===LEGACY_SECTIONS3.join("|")))S.sections=SECTIONS.slice();
 if(!Array.isArray(S.core))S.core=[];
 if(!Array.isArray(S.history))S.history=[];
 if(!S.springer)S.springer={level:"",tool:"",detail:""};
@@ -1068,6 +1069,7 @@ function ensureState(){
   if(!Array.isArray(S.history))S.history=[];
   if(!Array.isArray(S.customTags))S.customTags=[];
   if(!Array.isArray(S.sections)||!S.sections.length)S.sections=SECTIONS.slice();
+  if(Array.isArray(S.sections)&&(S.sections.join("|")===LEGACY_SECTIONS.join("|")||S.sections.join("|")===LEGACY_SECTIONS2.join("|")||S.sections.join("|")===LEGACY_SECTIONS3.join("|")))S.sections=SECTIONS.slice();
   if(!S.invite)S.invite={expert:"",conflict:"",time:"",decision:""};
   if(!S.report)S.report={intro:"",letter:""};
   if(!S.springer)S.springer={level:"",tool:"",detail:""};
