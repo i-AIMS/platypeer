@@ -4,6 +4,22 @@ All notable changes to PlatyPeer in this repository.
 
 ## Unreleased
 
+### iAIMS checklist updated to the EQUATOR overlap CSV (19 items)
+- `assets/checklists/iaims.json` now matches
+  `EQUATOR_Guidelines_Overlap_Articles(Main Points Ordered).csv`
+  (Section, Main Question, Description verbatim, in order): Title (I1),
+  Abstract (I2), Introduction (I3–I4), Methods (I5–I15), Results (I16–I18),
+  Discussion (I19).
+- Added the two new items: whether the target population is stated (I4) and
+  whether the dataset is appropriately described (I16), with mapped No/Unclear
+  report sentences.
+- Refreshed descriptions for data collection/sample details (ground-truth
+  annotations, dataset link/DOI) and code availability (README instructions);
+  preserved prior severity suggestions (existing-vs-new, metrics, explainability
+  minor; rest major, reviewer-overridable).
+- The CSV's Likert-scale column is not surfaced as a 1–5 UI; PlatyPeer keeps its
+  Yes/No/Unclear/N-A answer model.
+
 ### iAIMS checklist replaced with Section-Main Question-Description version (17 items)
 - `assets/checklists/iaims.json` now exactly matches `/home/mehdi/Section-Main Question-Description.md`:
   Title (I1), Abstract (I2), Introduction (I3), Methods (I4–I14), Results (I15–I16), Discussion (I17).
