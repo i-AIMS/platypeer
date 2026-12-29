@@ -1,0 +1,211 @@
+[
+  {
+    "id": "title-ai-mentioned",
+    "code": "I1",
+    "q": "Is AI mentioned in the title?",
+    "hint": "Check whether the title states that AI, machine learning or deep learning was used, so readers and database searches can identify the study as AI-based.",
+    "severity": "major",
+    "section": "Title",
+    "src": "iAIMS checklist",
+    "no": "The title does not state that AI, machine learning or deep learning was used.",
+    "unclear": "It was unclear from the title whether AI, machine learning or deep learning was used."
+  },
+  {
+    "id": "abstract-ml-method",
+    "code": "I2",
+    "q": "Is the AI/ML method specified in the abstract?",
+    "hint": "The abstract should name the type of model or approach (e.g., random forest, CNN), not just “AI”.",
+    "severity": "major",
+    "section": "Abstract",
+    "src": "iAIMS checklist",
+    "no": "The abstract does not name the type of AI/ML model or approach used, referring only to generic “AI”.",
+    "unclear": "It was unclear from the abstract which specific AI/ML model or approach was used."
+  },
+  {
+    "id": "intro-ml-rationale",
+    "code": "I3",
+    "q": "Is the reason/aim for using ML clearly explained?",
+    "hint": "The authors should explain why ML is suited to this problem and what it adds over conventional statistical or rule-based approaches.",
+    "severity": "major",
+    "section": "Introduction",
+    "src": "iAIMS checklist",
+    "no": "The authors did not clearly explain why machine learning was suited to this problem or what it adds over conventional statistical or rule-based approaches.",
+    "unclear": "It was unclear why machine learning was chosen or what it adds over conventional statistical or rule-based approaches."
+  },
+  {
+    "id": "intro-population-stated",
+    "code": "I4",
+    "q": "Is the population on which the scientific claim is made stated?",
+    "hint": "State the population or distribution about which the scientific claim is made.",
+    "severity": "major",
+    "section": "Introduction",
+    "src": "iAIMS checklist",
+    "no": "The population or distribution about which the scientific claim is made was not stated.",
+    "unclear": "It was not clearly stated what population or distribution the scientific claim is made about."
+  },
+  {
+    "id": "methods-data-sample",
+    "code": "I5",
+    "q": "Are data collection and sample details adequately described?",
+    "hint": "Check for data source, time period, inclusion/exclusion criteria, sample size, the source and process of ground-truth annotations, population characteristics and how data was split into training, validation and test sets. If dataset is publicly available, a link or DOI to uniquely identify the dataset should be provided. (Alternatively, this could also be described in the results section)",
+    "severity": "major",
+    "section": "Methods",
+    "src": "iAIMS checklist",
+    "no": "Data collection and sample details were inadequately described (data source, time period, eligibility, sample size, ground-truth annotation process, population characteristics, train/validation/test split, and dataset link/DOI where public).",
+    "unclear": "The description of data collection, sample characteristics, ground-truth annotations and data splits was incomplete."
+  },
+  {
+    "id": "methods-class-imbalance",
+    "code": "I6",
+    "q": "Was class imbalance assessed and addressed?",
+    "hint": "Check whether the class distribution is reported and, if imbalanced, whether methods like resampling, class weighting or appropriate metrics were used.",
+    "severity": "major",
+    "section": "Methods",
+    "src": "iAIMS checklist",
+    "no": "Class distribution was not reported and, where imbalanced, no resampling, weighting or appropriate metrics were described.",
+    "unclear": "It was unclear whether class imbalance was present and how it was addressed."
+  },
+  {
+    "id": "methods-missing-data",
+    "code": "I7",
+    "q": "Is the handling of missing data described?",
+    "hint": "The amount of missing data should be reported, along with the approach used (e.g., exclusion, imputation) and its potential impact on results.",
+    "severity": "major",
+    "section": "Methods",
+    "src": "iAIMS checklist",
+    "no": "The amount of missing data and how it was handled (exclusion, imputation) and its potential impact were not reported.",
+    "unclear": "The handling of missing data and its potential impact were not clearly described."
+  },
+  {
+    "id": "methods-external-dataset",
+    "code": "I8",
+    "q": "Was the model tested on an external dataset?",
+    "hint": "Check whether performance was evaluated on independent data (e.g. from a different center), which is evidence for generalizability.",
+    "severity": "major",
+    "section": "Methods",
+    "src": "iAIMS checklist",
+    "no": "The model was not tested on an independent external dataset, so generalizability beyond the development setting is untested.",
+    "unclear": "Whether performance was evaluated on independent external data was not clearly stated."
+  },
+  {
+    "id": "methods-existing-vs-new",
+    "code": "I9",
+    "q": "Is it clear whether an existing model was used or a new one developed?",
+    "hint": "The authors should state whether they applied, adapted or built a model, and cite or describe the original if an existing model was used.",
+    "severity": "minor",
+    "section": "Methods",
+    "src": "iAIMS checklist",
+    "no": "It was not stated whether an existing model was applied or adapted or a new model was developed, with no citation or description of any original model.",
+    "unclear": "It was unclear whether an existing model was used or a new one was developed."
+  },
+  {
+    "id": "methods-outcome-defined",
+    "code": "I10",
+    "q": "Is the outcome clearly defined?",
+    "hint": "The target variable should be clearly defined, including how and by whom it was labeled or measured (the reference standard).",
+    "severity": "major",
+    "section": "Methods",
+    "src": "iAIMS checklist",
+    "no": "The outcome (target variable), including how and by whom it was labeled or measured, was not clearly defined.",
+    "unclear": "The definition of the outcome and its reference standard were not clearly reported."
+  },
+  {
+    "id": "methods-supervised-unsupervised",
+    "code": "I11",
+    "q": "Is it stated whether supervised or unsupervised learning was used?",
+    "hint": "The learning paradigm (supervised, unsupervised, semi-supervised, reinforcement) should be explicitly stated and appropriate for the research question.",
+    "severity": "major",
+    "section": "Methods",
+    "src": "iAIMS checklist",
+    "no": "The learning paradigm (supervised, unsupervised, semi-supervised, reinforcement) was not stated.",
+    "unclear": "It was unclear which learning paradigm was used or whether it fits the research question."
+  },
+  {
+    "id": "methods-transfer-learning",
+    "code": "I12",
+    "q": "If transfer learning was applied, is it adequately described?",
+    "hint": "If a pretrained model was used, check whether the source dataset, pretrained model and fine-tuning procedure are reported.",
+    "severity": "major",
+    "section": "Methods",
+    "src": "iAIMS checklist",
+    "no": "Transfer learning was used but the source dataset, pretrained model and fine-tuning procedure were not adequately described.",
+    "unclear": "Whether transfer learning was used, and if so how the source model and fine-tuning were handled, was not clearly reported."
+  },
+  {
+    "id": "methods-hyperparameters",
+    "code": "I13",
+    "q": "Are hyperparameters and their tuning reported?",
+    "hint": "Check whether final hyperparameter values are given (e.g. learning rate, batch size, dropout) and how they were chosen (e.g., grid search, cross-validation), without using the test set.",
+    "severity": "major",
+    "section": "Methods",
+    "src": "iAIMS checklist",
+    "no": "Final hyperparameter values and how they were chosen (e.g. grid search, cross-validation, without using the test set) were not reported.",
+    "unclear": "The reporting of hyperparameters and their tuning was incomplete."
+  },
+  {
+    "id": "methods-code-available",
+    "code": "I14",
+    "q": "Is the code publicly available?",
+    "hint": "Check whether the code is shared (e.g., on GitHub) or a reason for not sharing it is given, which supports reproducibility. If the code is public, a README file which contains instructions for generating the results using the provided dataset and code should be provided.",
+    "severity": "major",
+    "section": "Methods",
+    "src": "iAIMS checklist",
+    "no": "The code was not publicly available (e.g. on GitHub) or no reason for not sharing it was given, and no README with instructions for generating the results was provided.",
+    "unclear": "It was unclear whether the code is publicly available, why not, or whether README instructions for reproducing the results are provided."
+  },
+  {
+    "id": "methods-compute-resources",
+    "code": "I15",
+    "q": "Are computational resources specified?",
+    "hint": "The hardware (e.g., GPU type), software, libraries with versions, and training time should be reported.",
+    "severity": "major",
+    "section": "Methods",
+    "src": "iAIMS checklist",
+    "no": "Computational resources — hardware (e.g. GPU type), software, library versions and training time — were not specified.",
+    "unclear": "The specification of hardware, software, library versions and training time was incomplete."
+  },
+  {
+    "id": "results-dataset-described",
+    "code": "I16",
+    "q": "Is dataset appropriately described?",
+    "hint": "Description of datasets, separately for the training and evaluation datasets (if applicable). It should be described how authors got from the original dataset to the final dataset (how missings handled, how these decisions affect the model), the distribution or set from which the dataset is sampled (i.e., the sampling frame), ...  It should be clear that the dataset is useful for the modeling task at hand.",
+    "severity": "major",
+    "section": "Results",
+    "src": "iAIMS checklist",
+    "no": "The training and evaluation datasets were not appropriately described, including how the final dataset was derived from the original data, how missing data were handled, and the sampling frame.",
+    "unclear": "The description of the training and evaluation datasets, their derivation and sampling frame, was incomplete."
+  },
+  {
+    "id": "results-metrics-beyond-accuracy",
+    "code": "I17",
+    "q": "Are performance metrics other than accuracy reported?",
+    "hint": "Accuracy alone can be misleading, especially with imbalanced data. Check for metrics like sensitivity, specificity, precision, F1, AUC and calibration, ideally with confidence intervals.",
+    "severity": "minor",
+    "section": "Results",
+    "src": "iAIMS checklist",
+    "no": "Only accuracy was reported; sensitivity, specificity, precision, F1, AUC and calibration, ideally with confidence intervals, were not provided.",
+    "unclear": "It was unclear whether performance was assessed beyond accuracy with appropriate metrics and uncertainty."
+  },
+  {
+    "id": "results-explainability",
+    "code": "I18",
+    "q": "Was explainability or transparency of the model assessed?",
+    "hint": "Check whether the authors used methods like SHAP, saliency maps or feature importance to show how the model reaches its predictions.",
+    "severity": "minor",
+    "section": "Results",
+    "src": "iAIMS checklist",
+    "no": "Explainability or transparency of the model (e.g. SHAP, saliency maps, feature importance) was not assessed.",
+    "unclear": "It was unclear whether or how model explainability or transparency was assessed."
+  },
+  {
+    "id": "discussion-limitations",
+    "code": "I19",
+    "q": "Were the limitations adequately discussed?",
+    "hint": "Limitations should cover the data (bias, sample size, single site), the model (overfitting, generalizability) and barriers to real-world implementation.",
+    "severity": "major",
+    "section": "Discussion",
+    "src": "iAIMS checklist",
+    "no": "Limitations covering the data (bias, sample size, single site), the model (overfitting, generalizability) and barriers to real-world implementation were not adequately discussed.",
+    "unclear": "The discussion of limitations was incomplete."
+  }
+]
